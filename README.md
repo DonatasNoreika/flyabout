@@ -129,7 +129,8 @@ Kilimas: W (arba RT) iki ~100 km/h, tada ↓ (arba kairė lazdelė nuo savęs). 
   - `i18n.js` – visi tekstai lietuvių ir anglų kalbomis
   - `sky.js`, `input.js`, `geo.js`, `main.js` – dangus, valdymas, koordinatės, žaidimo ciklas
 
-Pakeitus kodą `src/` aplanke, `game.js` reikia perdaryti:
+Pakeitus kodą `src/` aplanke, `game.js` reikia perdaryti (kartu atnaujinamas versijos numeris `index.html` faile,
+kad naršyklės parsisiųstų naujus failus; numeris matomas meniu apačioje):
 
 ```
 npm install

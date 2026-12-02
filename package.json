@@ -1,9 +1,9 @@
 {
   "name": "skrydis-po-pasauli",
   "version": "1.0.0",
-  "description": "Skrydis po pasaulį – naršyklės žaidimas",
+  "description": "Skrydis po pasaul\u012f \u2013 nar\u0161ykl\u0117s \u017eaidimas",
   "scripts": {
-    "build": "esbuild src/worker.js --bundle --format=iife --minify --target=es2020 --legal-comments=none --outfile=build/worker.txt && esbuild src/main.js --bundle --format=iife --minify --target=es2020 --legal-comments=none --loader:.txt=text --outfile=game.js"
+    "build": "node tools/build.mjs"
   },
   "keywords": [],
   "author": "",

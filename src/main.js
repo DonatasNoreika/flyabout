@@ -306,6 +306,7 @@ function applyLang(l) {
 for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { applyLang(b.dataset.lang); track('Kalba', { kalba: b.dataset.lang }); };
 $('langbtn').onclick = () => { const l = getLang() === 'lt' ? 'en' : 'lt'; applyLang(l); track('Kalba', { kalba: l }); };
 applyLang(settings.lang);
+$('ver').textContent = 'v' + (typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'dev');
 $('quality').value = settings.quality;
 $('quality').onchange = (e) => { settings.quality = e.target.value; terrain.setQuality(settings.quality); applyShadows(settings.quality); buildings.setQuality(settings.quality); buildings.reset(); saveSettings(); };
 $('invert').checked = settings.invert;
