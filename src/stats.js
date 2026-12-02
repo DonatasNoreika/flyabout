@@ -2,14 +2,17 @@
 // Svetainės ID įrašomas index.html faile: window.PASAULIS_STATISTIKA = '...'.
 // Iš failo ar localhost statistika nesiunčiama, kad bandymai savo kompiuteryje nesigadintų skaičių.
 const ID = (typeof window !== 'undefined' && window.PASAULIS_STATISTIKA) || '';
+const DOMAIN = (typeof window !== 'undefined' && window.PASAULIS_DOMENAS) || '';
 const local = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
-export const statsOn = !!ID && !local;
+// Statistika siunčiama tik iš savo svetainės: nukopijavus žaidimą kitur, svetimi lankytojai neįskaičiuojami
+export const statsOn = !!ID && !local && (!DOMAIN || location.hostname === DOMAIN);
 
 if (statsOn) {
   const s = document.createElement('script');
   s.defer = true;
   s.src = 'https://cloud.umami.is/script.js';
   s.dataset.websiteId = ID;
+  if (DOMAIN) s.dataset.domains = DOMAIN;
   document.head.appendChild(s);
 }
 

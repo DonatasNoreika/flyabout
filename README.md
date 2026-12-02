@@ -27,9 +27,9 @@ Kūrinių sąrašas – `src/music.js` (`TRACKS`).
 
 1. Užsiregistruok https://cloud.umami.is/signup (nemokamas „Hobby“ planas).
 2. Pridėk svetainę (pvz., `tavovardas.github.io`) ir nukopijuok jos **Website ID**.
-3. `index.html` faile įrašyk jį tarp kabučių: `window.PASAULIS_STATISTIKA = 'tavo-id';` ir įkelk `index.html` į GitHub.
+3. `index.html` faile įrašyk jį tarp kabučių: `window.PASAULIS_STATISTIKA = 'tavo-id';`, o `window.PASAULIS_DOMENAS` – svetainės domeną (dabar: `donatasnoreika.github.io`), ir įkelk `index.html` į GitHub.
 
-Statistika siunčiama tik iš tikros svetainės (ne iš failo ar `localhost`). Be lankytojų skaičiaus, šalių ir įrenginių,
+Statistika siunčiama tik iš nurodyto domeno (ne iš failo, `localhost` ar svetimų žaidimo kopijų). Be lankytojų skaičiaus, šalių ir įrenginių,
 siunčiami žaidimo įvykiai: žaidimo pradžia (kalba, pultelis, grafika), kelionė (kur), vietos paieška (be paieškos teksto),
 įlipimas į lėktuvą, pakilimas, nusileidimas, avarija, atsitrenkimas į pastatą, kalbos keitimas, prijungtas pultelis,
 grojamas kūrinys ir žaidimo laikas (pasiekus 5, 15, 30, 60, 120 min).
