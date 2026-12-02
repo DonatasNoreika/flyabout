@@ -2,7 +2,7 @@
 const LT = {
   spd: 'Greitis', alt: 'Aukštis', hdg: 'Kryptis', agl: 'Virš žemės', vs: 'Vertikalus', thr: 'Galia', warp: 'Laikas',
   menu: 'Meniu', paused: 'Pauzė', pausedHint: 'P – tęsti',
-  credit: 'Nuotraukos © Esri, Maxar, Earthstar Geographics · Reljefas: AWS Terrain Tiles (Mapzen) · Pastatai, miškai ir paieška © OpenStreetMap bendraautoriai (OpenFreeMap)',
+  credit: 'Nuotraukos © Esri, Maxar, Earthstar Geographics · Reljefas: AWS Terrain Tiles (Mapzen) · Pastatai, miškai, žemėlapis ir paieška © OpenStreetMap bendraautoriai (OpenFreeMap)',
   title: 'Skrydis po pasaulį',
   sub: 'Visa Žemė iš palydovo nuotraukų, tikro reljefo, 3D pastatų ir miškų. Vaikščiok, sėsk į lėktuvėlį ir skrisk kur nori.',
   play: 'Pradėti', resume: 'Tęsti', whereTo: 'Kur keliauti?', searchPh: 'Miestas, kalnas, adresas…', search: 'Ieškoti',
@@ -21,6 +21,8 @@ const LT = {
   warpT: 'Greičio daugiklis ×{0}', planeCame: 'Lėktuvas atskrido šalia tavęs',
   crash: 'Avarija! Lėktuvas pastatytas ant žemės.', landed: 'Nusileidai!', takeoff: 'Pakilai!', bump: 'Atsitrenkei į pastatą',
   travel: 'Keliaujama: {0}…',
+  map: 'Žemėlapis', mapGo: 'Keliauti čia', mapMe: 'Į mano vietą', mapClose: 'Uždaryti', mapPoint: 'Pasirinkta vieta', miniMap: 'Rodyti mažą žemėlapį kampe',
+  mapHint: 'Spustelėk vietą ir spausk „Keliauti čia“ (arba spustelėk dukart). Tempk – stumdyti, ratukas – artinti. M arba Esc – uždaryti.',
   music: 'Muzika', mPlay: 'Groti', mPause: 'Pauzė', mPrev: 'Ankstesnis kūrinys', mNext: 'Kitas kūrinys', mShuffle: 'Sumaišyti iš naujo',
   mVol: 'Garsumas', mVideo: 'Rodyti vaizdo langelį žaidime', mOpen: 'Atidaryti YouTube naujame skirtuke', mBad: 'nepavyko groti',
   mErr: 'Šio video groti nepavyko – leidžiamas kitas.', mNoNet: 'YouTube nepasiekiamas – patikrink interneto ryšį.',
@@ -31,15 +33,15 @@ const LT = {
   help: [
     ['Pėsčiomis', [['W A S D', 'eiti'], ['Shift', 'bėgti'], ['Tarpas', 'šokti'], ['E', 'sėsti į lėktuvą'], ['L', 'atsikviesti lėktuvą']]],
     ['Lėktuvu', [['W / S', 'didinti / mažinti galią'], ['↓ / ↑', 'nosis aukštyn / žemyn'], ['← / →', 'posvyris'], ['A / D', 'posūkis vairu (ant žemės – vairavimas)'], ['Tarpas', 'stabdžiai ant žemės'], ['E', 'išlipti (sustojus)']]],
-    ['Xbox pultelis', [['Kairė lazdelė', 'eiti; lėktuve – nuo savęs nosis aukštyn, į save – žemyn, į šonus – posvyris'], ['RT / LT', 'galia + / − (LT be galios – stabdžiai)'], ['LB / RB', 'posūkis vairu'], ['Dešinė lazdelė', 'kamera'], ['A · B · X · Y', 'šokti · stabdžiai · vaizdas · įlipti / išlipti'], ['Kryžmė ↑ / ↓', 'greičio daugiklis / ×1'], ['Kryžmė ← / →', 'ankstesnis / kitas kūrinys'], ['View · Menu', 'atstatyti kamerą · meniu ir pauzė']]],
-    ['Visada', [['Pelė, ratukas', 'apsidairyti, atstumas'], ['V', 'vaizdas iš akių / kabinos'], ['C', 'atstatyti kamerą'], ['T', 'greičio daugiklis ×1 ×5 ×20 ×60'], ['F', 'visas ekranas'], ['P', 'pauzė'], ['M / N', 'muzika groti ar sustabdyti / kitas kūrinys'], ['Esc', 'šis meniu (žaidimas sustoja)']]],
+    ['Xbox pultelis', [['Kairė lazdelė', 'eiti; lėktuve – nuo savęs nosis aukštyn, į save – žemyn, į šonus – posvyris'], ['RT / LT', 'galia + / − (LT be galios – stabdžiai)'], ['LB / RB', 'posūkis vairu'], ['Dešinė lazdelė', 'kamera'], ['A · B · X · Y', 'šokti · stabdžiai · vaizdas · įlipti / išlipti'], ['Kryžmė ↑ / ↓', 'greičio daugiklis / ×1'], ['Kryžmė ← / →', 'ankstesnis / kitas kūrinys'], ['View · Menu', 'žemėlapis · meniu ir pauzė'], ['Dešinės lazdelės paspaudimas', 'atstatyti kamerą']]],
+    ['Visada', [['Pelė, ratukas', 'apsidairyti, atstumas'], ['V', 'vaizdas iš akių / kabinos'], ['C', 'atstatyti kamerą'], ['T', 'greičio daugiklis ×1 ×5 ×20 ×60'], ['F', 'visas ekranas'], ['P', 'pauzė'], ['M', 'žemėlapis (persikėlimas į pasirinktą vietą)'], ['K / N', 'muzika groti ar sustabdyti / kitas kūrinys'], ['Esc', 'šis meniu (žaidimas sustoja)']]],
   ],
 };
 
 const EN = {
   spd: 'Speed', alt: 'Altitude', hdg: 'Heading', agl: 'Above ground', vs: 'Vertical', thr: 'Throttle', warp: 'Time',
   menu: 'Menu', paused: 'Paused', pausedHint: 'P – resume',
-  credit: 'Imagery © Esri, Maxar, Earthstar Geographics · Terrain: AWS Terrain Tiles (Mapzen) · Buildings, forests and search © OpenStreetMap contributors (OpenFreeMap)',
+  credit: 'Imagery © Esri, Maxar, Earthstar Geographics · Terrain: AWS Terrain Tiles (Mapzen) · Buildings, forests, map and search © OpenStreetMap contributors (OpenFreeMap)',
   title: 'Fly Around the World',
   sub: 'The whole Earth from satellite imagery, real terrain, 3D buildings and forests. Walk around, hop into the little plane and fly anywhere.',
   play: 'Start', resume: 'Resume', whereTo: 'Where to?', searchPh: 'City, mountain, address…', search: 'Search',
@@ -58,6 +60,8 @@ const EN = {
   warpT: 'Time multiplier ×{0}', planeCame: 'Your plane is parked next to you',
   crash: 'Crash! The plane has been put back on the ground.', landed: 'Landed!', takeoff: 'Airborne!', bump: 'You hit a building',
   travel: 'Travelling to {0}…',
+  map: 'Map', mapGo: 'Travel here', mapMe: 'My location', mapClose: 'Close', mapPoint: 'Selected place', miniMap: 'Show the small map in the corner',
+  mapHint: 'Click a place and press “Travel here” (or double-click). Drag to pan, wheel to zoom. M or Esc closes.',
   music: 'Music', mPlay: 'Play', mPause: 'Pause', mPrev: 'Previous track', mNext: 'Next track', mShuffle: 'Reshuffle',
   mVol: 'Volume', mVideo: 'Show the video window in game', mOpen: 'Open on YouTube in a new tab', mBad: 'could not play',
   mErr: 'This video could not be played – skipping to the next one.', mNoNet: 'YouTube is unreachable – check your internet connection.',
@@ -68,8 +72,8 @@ const EN = {
   help: [
     ['On foot', [['W A S D', 'walk'], ['Shift', 'run'], ['Space', 'jump'], ['E', 'get in the plane'], ['L', 'call the plane']]],
     ['Flying', [['W / S', 'more / less throttle'], ['↓ / ↑', 'nose up / down'], ['← / →', 'bank'], ['A / D', 'rudder (steering on the ground)'], ['Space', 'brakes on the ground'], ['E', 'get out (when stopped)']]],
-    ['Xbox controller', [['Left stick', 'walk; in the plane – forward nose up, back nose down, sideways bank'], ['RT / LT', 'throttle + / − (LT at zero throttle – brakes)'], ['LB / RB', 'rudder'], ['Right stick', 'camera'], ['A · B · X · Y', 'jump · brakes · view · get in / out'], ['D-pad ↑ / ↓', 'time multiplier / ×1'], ['D-pad ← / →', 'previous / next track'], ['View · Menu', 'reset camera · menu and pause']]],
-    ['Always', [['Mouse, wheel', 'look around, distance'], ['V', 'first-person / cockpit view'], ['C', 'reset camera'], ['T', 'time multiplier ×1 ×5 ×20 ×60'], ['F', 'full screen'], ['P', 'pause'], ['M / N', 'music play or pause / next track'], ['Esc', 'this menu (game pauses)']]],
+    ['Xbox controller', [['Left stick', 'walk; in the plane – forward nose up, back nose down, sideways bank'], ['RT / LT', 'throttle + / − (LT at zero throttle – brakes)'], ['LB / RB', 'rudder'], ['Right stick', 'camera'], ['A · B · X · Y', 'jump · brakes · view · get in / out'], ['D-pad ↑ / ↓', 'time multiplier / ×1'], ['D-pad ← / →', 'previous / next track'], ['View · Menu', 'map · menu and pause'], ['Right stick click', 'reset camera']]],
+    ['Always', [['Mouse, wheel', 'look around, distance'], ['V', 'first-person / cockpit view'], ['C', 'reset camera'], ['T', 'time multiplier ×1 ×5 ×20 ×60'], ['F', 'full screen'], ['P', 'pause'], ['M', 'map (travel to a chosen place)'], ['K / N', 'music play or pause / next track'], ['Esc', 'this menu (game pauses)']]],
   ],
 };
 

@@ -15,12 +15,19 @@ Nieko diegti nereikia, tik interneto ryšio: žemėlapiai kraunami tiesiai iš i
 Tuos pačius failus (`index.html`, `style.css`, `game.js`) galima įkelti į bet kokį
 nemokamą svetainių talpinimą (GitHub Pages, Netlify, Cloudflare Pages) ir žaisti per nuorodą.
 
+## Žemėlapis
+
+Dešinėje apačioje – mažas žemėlapis su tavo vieta ir kryptimi (išjungiamas meniu; spustelėjus atsidaro didelis).
+**M** – didelis žemėlapis: tempk – stumdyti, ratukas – artinti, spustelėk vietą ir „Keliauti čia“ (arba spustelėk dukart).
+Pultelyje: View – žemėlapis, kairė lazdelė – stumdyti, RT/LT – artinti, A – keliauti į centrą, B – uždaryti.
+Žemėlapio plytelės – OpenStreetMap (© OpenStreetMap bendraautoriai).
+
 ## Muzika
 
 Žaidime groja kūriniai iš YouTube (oficialus YouTube grotuvas), atsitiktine tvarka: vienas baigiasi – prasideda kitas.
 Meniu skiltyje „Muzika“: grotuvas (groti / pauzė, ankstesnis, kitas, sumaišyti, garsumas), kūrinių sąrašas
 su nuorodomis į YouTube (atsidaro naujame skirtuke) ir varnelė, ar žaidime rodyti mažą vaizdo langelį.
-Klavišai: **M** – groti / sustabdyti, **N** – kitas kūrinys; pultelio kryžmė ← / → – ankstesnis / kitas.
+Klavišai: **K** – groti / sustabdyti, **N** – kitas kūrinys; pultelio kryžmė ← / → – ankstesnis / kitas.
 Kūrinių sąrašas – `src/music.js` (`TRACKS`).
 
 ## Statistika (Umami Cloud, be slapukų)
@@ -75,7 +82,8 @@ grojamas kūrinys ir žaidimo laikas (pasiekus 5, 15, 30, 60, 120 min).
 | X | vaizdas iš akių / kabinos |
 | Y | sėsti į lėktuvą / išlipti |
 | Kryžmė ↑ / ↓ | greičio daugiklis / grąžinti ×1 |
-| View / Menu | atstatyti kamerą / meniu ir pauzė |
+| View / Menu | žemėlapis / meniu ir pauzė |
+| Dešinės lazdelės paspaudimas | atstatyti kamerą |
 
 Pultelį prijunk prieš paleisdamas žaidimą arba paspausk bet kurį jo mygtuką, kai žaidimas atidarytas.
 
@@ -90,6 +98,7 @@ Kilimas: W (arba RT) iki ~100 km/h, tada ↓ (arba kairė lazdelė nuo savęs). 
 | V | vaizdas iš akių / iš kabinos |
 | C | atstatyti kamerą |
 | T | greičio daugiklis ×1, ×5, ×20, ×60 (ilgoms kelionėms) |
+| M | žemėlapis: naršyk, spustelėk vietą ir „Keliauti čia“ (arba dukart spustelėk) |
 | F | visas ekranas |
 | P | pauzė (dar kartą P – tęsti) |
 | Esc | meniu: vietų paieška, greitos kelionės, grafika (žaidimas tuo metu sustoja) |
@@ -105,6 +114,7 @@ Kilimas: W (arba RT) iki ~100 km/h, tada ↓ (arba kairė lazdelė nuo savęs). 
   - `plane.js` – lėktuvėlio modelis ir skrydžio fizika
   - `person.js` – žmogaus modelis ir ėjimas
   - `stats.js` – naudojimo statistika (Umami)
+  - `map.js` – mažas ir didelis žemėlapis
   - `music.js` – YouTube muzikos grotuvas ir kūrinių sąrašas
   - `i18n.js` – visi tekstai lietuvių ir anglų kalbomis
   - `sky.js`, `input.js`, `geo.js`, `main.js` – dangus, valdymas, koordinatės, žaidimo ciklas

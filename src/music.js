@@ -27,7 +27,7 @@ export class Music {
     this.loadApi();
     addEventListener('resize', () => this.place());
     // Pirmas klavišo ar pelės paspaudimas: jei naršyklė neleido groti su garsu – įjungiame garsą / grojimą
-    addEventListener('keydown', (e) => this.kick(e.code === 'KeyM'), true);
+    addEventListener('keydown', (e) => this.kick(e.code === 'KeyK'), true);
     addEventListener('pointerdown', () => this.kick(), true);
     const sheet = document.querySelector('#menu .sheet');
     if (sheet) sheet.addEventListener('scroll', () => this.place());
@@ -147,7 +147,7 @@ export class Music {
     if (!this.ready || !this.wantPlay || !this.o.on || this.noYT) return;
     if (this.mutedAuto) {
       this.player.unMute(); this.player.setVolume(this.o.volume); this.mutedAuto = false;
-      if (isToggleKey) this.skipToggle = true;   // M paspaudimas tik įjungė garsą – nestabdome
+      if (isToggleKey) this.skipToggle = true;   // K paspaudimas tik įjungė garsą – nestabdome
     }
     const st = this.player.getPlayerState ? this.player.getPlayerState() : -1;
     if (st !== 1 && st !== 3) this.player.playVideo();

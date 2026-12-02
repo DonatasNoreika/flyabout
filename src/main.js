@@ -11,6 +11,7 @@ import { t, setLang, getLang } from './i18n.js';
 import { Music } from './music.js';
 import { Spawner } from './spawn.js';
 import { track, tickPlaytime } from './stats.js';
+import { Maps } from './map.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,7 +36,7 @@ const placeLabel = (p) => (getLang() === 'en' ? p[1] : p[0]);
 const WARPS = [1, 5, 20, 60];
 
 // ---------- Nustatymai ----------
-const settings = { quality: 'high', invert: false, lang: 'lt', musicOn: true, musicVol: 60, musicVideo: true };
+const settings = { quality: 'high', invert: false, lang: 'lt', musicOn: true, musicVol: 60, musicVideo: true, minimap: true };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('pasaulis.nust') || '{}')); } catch (e) { /* nėra saugyklos */ }
 if (!(settings.v >= 2)) { settings.musicVideo = false; settings.v = 2; } // nuo šiol vaizdo langelis pagal nutylėjimą išjungtas
 const saveSettings = () => { try { localStorage.setItem('pasaulis.nust', JSON.stringify(settings)); } catch (e) { /* */ } };
@@ -257,6 +258,16 @@ const music = new Music({
   onTrack: (title) => track('Kūrinys', { pavadinimas: title }),
 });
 
+// ---------- Žemėlapiai ----------
+const maps = new Maps({
+  show: settings.minimap,
+  onTravel: (lat, lon) => teleport(lat, lon, t('mapPoint')),
+  onToggle: (open) => { if (open && document.pointerLockElement) document.exitPointerLock(); },
+});
+$('minimap').onclick = () => maps.show();
+$('minimap-on').checked = settings.minimap;
+$('minimap-on').onchange = (e) => { settings.minimap = e.target.checked; maps.setMini(settings.minimap); saveSettings(); };
+
 // ---------- Meniu ----------
 function openMenu() { setPause(false); $('menu').classList.add('on'); music.setMenu(true); if (document.pointerLockElement) document.exitPointerLock(); }
 function closeMenu() {
@@ -297,6 +308,7 @@ $('invert').onchange = (e) => { settings.invert = e.target.checked; saveSettings
 function lock() { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* tempimas pele veiks */ } }
 canvas.addEventListener('click', () => { if (!document.pointerLockElement && !$('menu').classList.contains('on')) lock(); });
 addEventListener('keydown', (e) => {
+  if (e.code === 'Escape' && maps.open) { maps.close(); return; }
   if (e.code === 'Escape') { if ($('menu').classList.contains('on')) { if (started) closeMenu(); } else openMenu(); }
 });
 addEventListener('resize', () => {
@@ -425,15 +437,17 @@ function loop() {
   else if (input.padHit(0) && $('menu').classList.contains('on')) closeMenu();
   const menuOpen = $('menu').classList.contains('on');
 
-  if (!menuOpen) {
+  if (!menuOpen && (input.hit('KeyM') || input.padHit(8))) maps.toggle();
+  maps.pad(input, dt);
+  if (!menuOpen && !maps.open) {
     if (input.hit('KeyE') || input.padHit(3)) toggleVehicle();
     if (input.hit('KeyV') || input.padHit(2)) { if (mode === 'walk') firstPerson = !firstPerson; else cockpit = !cockpit; }
-    if (input.hit('KeyC') || input.padHit(8)) { flyYaw = 0; flyPitch = 0.16; camYaw = person.yaw; }
+    if (input.hit('KeyC') || input.padHit(11)) { flyYaw = 0; flyPitch = 0.16; camYaw = person.yaw; }
     if (input.hit('KeyT') || input.padHit(12)) { warpI = (warpI + 1) % WARPS.length; toast(t('warpT', WARPS[warpI])); }
     if (input.padHit(13)) { warpI = 0; toast(t('warpT', 1)); }
     if (input.hit('KeyL') && mode === 'walk') { parkPlaneNearPerson(); toast(t('planeCame')); }
     if (input.hit('KeyP') || input.hit('Pause')) setPause(!paused);
-    if (input.hit('KeyM')) music.toggle();
+    if (input.hit('KeyK')) music.toggle();
     if (input.hit('KeyN') || input.padHit(15)) music.next(true);
     if (input.padHit(14)) music.prev();
     if (input.hit('KeyF')) { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
@@ -446,8 +460,8 @@ function loop() {
     if (ready || (z >= 8 && now - pending.t0 > 14000) || now - pending.t0 > 25000) finishTeleport();
   }
 
-  const active = !menuOpen && !pending && !paused;
-  const frozen = paused || menuOpen;                 // pauzė: niekas nejuda, bet galima apsidairyti
+  const active = !menuOpen && !pending && !paused && !maps.open;
+  const frozen = paused || menuOpen || maps.open;                 // pauzė: niekas nejuda, bet galima apsidairyti
   if (!frozen && started && !pending) tickPlaytime(dt);
   if (frozen) { /* nieko neatnaujiname */ }
   else if (mode === 'walk') {
@@ -496,6 +510,15 @@ function loop() {
   const fx = Math.round(focus.x / texel) * texel, fz = Math.round(focus.z / texel) * texel;
   sun.target.position.set(fx, focus.y, fz);
   sun.position.set(fx, focus.y, fz).addScaledVector(sunDir, 3000);
+
+  // Mažas žemėlapis: kryptis ir priartinimas pagal tai, kaip greitai ir aukštai judame
+  {
+    const [mx, my] = frame.toMerc(focus.x, focus.z);
+    let hd;
+    if (mode === 'fly') { plane.forward(tmpV); hd = Math.atan2(tmpV.x, -tmpV.z); } else hd = -person.yaw;
+    const zoom = mode === 'fly' ? Math.max(9, Math.min(16.5, 16.5 - Math.log2(Math.max(1, plane.agl / 100)) - Math.log2(Math.max(1, plane.v * WARPS[warpI] / 40)))) : 16.5;
+    maps.update(mx, my, hd, zoom);
+  }
 
   updateHud(dt);
   renderer.render(scene, camera);

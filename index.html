@@ -41,7 +41,25 @@
     <div id="travel"></div>
     <div id="paused"><span data-i18n="paused">Pauzė</span><small data-i18n="pausedHint">P – tęsti</small></div>
     <div id="loadinfo"></div>
+    <canvas id="minimap" data-i18n-aria="map"></canvas>
     <div id="credit" data-i18n="credit"></div>
+  </div>
+
+  <!-- Didelis žemėlapis (M) -->
+  <div id="bigmap">
+    <canvas id="bigmap-canvas"></canvas>
+    <div class="bm-bar">
+      <b data-i18n="map">Žemėlapis</b>
+      <span class="bm-hint" data-i18n="mapHint"></span>
+      <button id="bigmap-out" aria-label="−">−</button>
+      <button id="bigmap-in" aria-label="+">+</button>
+      <button id="bigmap-me" data-i18n="mapMe">Į mano vietą</button>
+      <button id="bigmap-close" data-i18n-aria="mapClose">✕</button>
+    </div>
+    <div id="bigmap-pin">
+      <span id="bigmap-coords"></span>
+      <button id="bigmap-go" class="primary" data-i18n="mapGo">Keliauti čia</button>
+    </div>
   </div>
 
   <!-- Meniu -->
@@ -72,6 +90,7 @@
               <option value="low" data-i18n="qLow">Žema (lėtam kompiuteriui)</option>
             </select>
           </label>
+          <label class="check"><input id="minimap-on" type="checkbox"> <span data-i18n="miniMap">Rodyti mažą žemėlapį kampe</span></label>
           <label class="check"><input id="invert" type="checkbox"> <span data-i18n="invert">Apversti aukštį (rodyklės ir lazdelė priešingai)</span></label>
         </div>
         <div class="music">
