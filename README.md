@@ -15,6 +15,15 @@ Nieko diegti nereikia, tik interneto ryšio: žemėlapiai kraunami tiesiai iš i
 Tuos pačius failus (`index.html`, `style.css`, `game.js`) galima įkelti į bet kokį
 nemokamą svetainių talpinimą (GitHub Pages, Netlify, Cloudflare Pages) ir žaisti per nuorodą.
 
+## Jutiklinis ekranas (telefonas, planšetė)
+
+Meniu nustatymas „Valdymas ekrane“: **Automatiškai** (numatyta – įsijungia, jei įrenginys turi tik jutiklinį ekraną
+arba vos paliesi ekraną pirštu), **Įjungtas** arba **Išjungtas**.
+- Kairė ekrano pusė – vairalazdė (atsiranda ten, kur padedi pirštą): eiti (iki galo – bėgti); lėktuve – aukštyn nosis kyla, į šonus – posvyris.
+- Dešinė pusė – tempk pirštu, kad apsidairytum.
+- Mygtukai: Šokti, Įlipti / Išlipti, Galia + / −, Stabdžiai, Vaizdas, Žemėlapis. Meniu – mygtukas viršuje.
+- Telefonuose pirmą kartą automatiškai parenkama vidutinė grafika.
+
 ## Žemėlapis
 
 Dešinėje apačioje – mažas žemėlapis su tavo vieta ir kryptimi (išjungiamas meniu; spustelėjus atsidaro didelis).
@@ -115,6 +124,7 @@ Kilimas: W (arba RT) iki ~100 km/h, tada ↓ (arba kairė lazdelė nuo savęs). 
   - `person.js` – žmogaus modelis ir ėjimas
   - `stats.js` – naudojimo statistika (Umami)
   - `map.js` – mažas ir didelis žemėlapis
+  - `touch.js` – valdymas jutikliniu ekranu
   - `music.js` – YouTube muzikos grotuvas ir kūrinių sąrašas
   - `i18n.js` – visi tekstai lietuvių ir anglų kalbomis
   - `sky.js`, `input.js`, `geo.js`, `main.js` – dangus, valdymas, koordinatės, žaidimo ciklas

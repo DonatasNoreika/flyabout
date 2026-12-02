@@ -45,6 +45,20 @@
     <div id="credit" data-i18n="credit"></div>
   </div>
 
+  <!-- Valdymas jutikliniu ekranu -->
+  <div id="touchui">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <div class="tbtns">
+      <button data-b="7" class="flyonly" data-i18n="tThrUp">Galia +</button>
+      <button data-b="6" class="flyonly" data-i18n="tThrDown">Galia −</button>
+      <button data-b="1" class="flyonly" data-i18n="tBrake">Stabdžiai</button>
+      <button data-b="0" class="walkonly" data-i18n="tJump">Šokti</button>
+      <button data-b="3" id="tboard">Įlipti</button>
+      <button data-b="2" data-i18n="tView">Vaizdas</button>
+      <button data-b="8" data-i18n="map">Žemėlapis</button>
+    </div>
+  </div>
+
   <!-- Didelis žemėlapis (M) -->
   <div id="bigmap">
     <canvas id="bigmap-canvas"></canvas>
@@ -88,6 +102,13 @@
               <option value="high" data-i18n="qHigh">Aukšta (daugiausia detalių)</option>
               <option value="medium" data-i18n="qMed">Vidutinė</option>
               <option value="low" data-i18n="qLow">Žema (lėtam kompiuteriui)</option>
+            </select>
+          </label>
+          <label><span data-i18n="touch">Valdymas ekrane</span>
+            <select id="touchmode">
+              <option value="auto" data-i18n="touchAuto">Automatiškai</option>
+              <option value="on" data-i18n="touchOn">Įjungtas</option>
+              <option value="off" data-i18n="touchOff">Išjungtas</option>
             </select>
           </label>
           <label class="check"><input id="minimap-on" type="checkbox"> <span data-i18n="miniMap">Rodyti mažą žemėlapį kampe</span></label>

@@ -12,6 +12,7 @@ import { Music } from './music.js';
 import { Spawner } from './spawn.js';
 import { track, tickPlaytime } from './stats.js';
 import { Maps } from './map.js';
+import { Touch, touchOnly } from './touch.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -36,8 +37,9 @@ const placeLabel = (p) => (getLang() === 'en' ? p[1] : p[0]);
 const WARPS = [1, 5, 20, 60];
 
 // ---------- Nustatymai ----------
-const settings = { quality: 'high', invert: false, lang: 'lt', musicOn: true, musicVol: 60, musicVideo: true, minimap: true };
+const settings = { quality: 'high', invert: false, lang: 'lt', musicOn: true, musicVol: 60, musicVideo: true, minimap: true, touch: 'auto' };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('pasaulis.nust') || '{}')); } catch (e) { /* nėra saugyklos */ }
+try { if (touchOnly() && !('quality' in JSON.parse(localStorage.getItem('pasaulis.nust') || '{}'))) settings.quality = 'medium'; } catch (e) { /* */ } // telefonams – vidutinė grafika
 if (!(settings.v >= 2)) { settings.musicVideo = false; settings.v = 2; } // nuo šiol vaizdo langelis pagal nutylėjimą išjungtas
 const saveSettings = () => { try { localStorage.setItem('pasaulis.nust', JSON.stringify(settings)); } catch (e) { /* */ } };
 
@@ -88,6 +90,7 @@ buildings.init();
 const blocked = (x, z, y) => buildings.hit(x, z, y) != null;
 const spawner = new Spawner(buildings, terrain);
 const input = new Input(canvas);
+const touch = new Touch(input, canvas, settings.touch);
 const person = new Person(scene);
 const plane = new Plane(scene);
 
@@ -204,7 +207,7 @@ function toggleVehicle() {
       mode = 'fly'; person.model.visible = false;
       track('Įlipo į lėktuvą');
       camHead = plane.heading; flyYaw = 0;
-      toast(t(input.pad ? 'boardPad' : 'boardKb'));
+      toast(t(touch.on ? 'boardT' : input.pad ? 'boardPad' : 'boardKb'));
     } else toast(t('planeFar'));
   } else {
     if (plane.mode === 'ground' && plane.v < 2) {
@@ -265,6 +268,8 @@ const maps = new Maps({
   onToggle: (open) => { if (open && document.pointerLockElement) document.exitPointerLock(); },
 });
 $('minimap').onclick = () => maps.show();
+$('touchmode').value = settings.touch;
+$('touchmode').onchange = (e) => { settings.touch = e.target.value; touch.setMode(settings.touch); saveSettings(); };
 $('minimap-on').checked = settings.minimap;
 $('minimap-on').onchange = (e) => { settings.minimap = e.target.checked; maps.setMini(settings.minimap); saveSettings(); };
 
@@ -305,7 +310,7 @@ $('quality').value = settings.quality;
 $('quality').onchange = (e) => { settings.quality = e.target.value; terrain.setQuality(settings.quality); applyShadows(settings.quality); buildings.setQuality(settings.quality); buildings.reset(); saveSettings(); };
 $('invert').checked = settings.invert;
 $('invert').onchange = (e) => { settings.invert = e.target.checked; saveSettings(); };
-function lock() { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* tempimas pele veiks */ } }
+function lock() { if (touch.on) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* tempimas pele veiks */ } }
 canvas.addEventListener('click', () => { if (!document.pointerLockElement && !$('menu').classList.contains('on')) lock(); });
 addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && maps.open) { maps.close(); return; }
@@ -393,10 +398,11 @@ function updateHud(dt) {
   const n = terrain.loader.count, nb = buildings.pending;
   hud.load.textContent = [n ? t('loadMaps', n) : '', nb ? t('loadBld', nb) : '', buildings.status ? t(buildings.status) : ''].filter(Boolean).join(' · ');
   let hint = '';
-  const pad = !!input.pad;
-  if (!fly && person.pos.distanceTo(plane.pos) < 9) hint = t(pad ? 'hBoardPad' : 'hBoardKb');
-  else if (fly && plane.mode === 'ground' && plane.v < 2 && plane.throttle === 0) hint = t(pad ? 'hThrPad' : 'hThrKb');
-  else if (fly && plane.mode === 'ground' && plane.v > 20) hint = t(pad ? 'hUpPad' : 'hUpKb');
+  const kind = touch.on ? 'T' : input.pad ? 'Pad' : 'Kb';
+  if (!fly && person.pos.distanceTo(plane.pos) < 9) hint = t('hBoard' + kind);
+  else if (fly && plane.mode === 'ground' && plane.v < 2 && plane.throttle === 0) hint = t('hThr' + kind);
+  else if (fly && plane.mode === 'ground' && plane.v > 20) hint = t('hUp' + kind);
+  $('tboard').textContent = t(fly ? 'tExit' : 'tBoard');
   hud.hint.textContent = hint;
   hud.hint.classList.toggle('on', !!hint);
   // Vietos pavadinimas atnaujinamas retai (Nominatim taisyklės)
