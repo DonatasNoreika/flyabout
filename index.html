@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skrydis po pasaulį</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- Prietaisų skydelis -->
+  <div id="hud">
+    <div class="panel inst">
+      <div id="h-mode" class="mode">Pėsčiomis</div>
+      <div class="big">
+        <div><span class="lbl" data-i18n="spd">Greitis</span><b id="h-spd">0 km/h</b></div>
+        <div><span class="lbl" data-i18n="alt">Aukštis</span><b id="h-alt">0 m</b></div>
+      </div>
+      <div class="rows">
+        <div><span data-i18n="hdg">Kryptis</span><b id="h-hdg">0°</b></div>
+        <div class="flyonly"><span data-i18n="agl">Virš žemės</span><b id="h-agl">–</b></div>
+        <div class="flyonly"><span data-i18n="vs">Vertikalus</span><b id="h-vs">–</b></div>
+        <div class="flyonly"><span data-i18n="thr">Galia</span><b id="h-thr">0%</b></div>
+        <div class="flyonly thr"><i id="h-thrbar"></i></div>
+        <div><span data-i18n="warp">Laikas</span><b id="h-warp">×1</b></div>
+      </div>
+    </div>
+    <div class="panel where">
+      <div id="h-place" class="place-name">Vilnius</div>
+      <div id="h-pos" class="coords"></div>
+    </div>
+    <div class="topbtns">
+      <button id="langbtn" class="panel" title="Kalba / Language">EN</button>
+      <button id="menubtn" class="panel" data-i18n="menu">Meniu</button>
+    </div>
+    <div id="hint"></div>
+    <div id="toast"></div>
+    <div id="travel"></div>
+    <div id="paused"><span data-i18n="paused">Pauzė</span><small data-i18n="pausedHint">P – tęsti</small></div>
+    <div id="loadinfo"></div>
+    <div id="credit" data-i18n="credit"></div>
+  </div>
+
+  <!-- Meniu -->
+  <div id="menu" class="on">
+    <div class="sheet">
+      <section class="intro">
+        <div class="langs" role="group" aria-label="Kalba / Language">
+          <button data-lang="lt">LT</button><button data-lang="en">EN</button>
+        </div>
+        <h1 data-i18n="title">Skrydis po pasaulį</h1>
+        <p class="sub" data-i18n="sub"></p>
+        <button id="play" class="primary">Pradėti</button>
+        <div class="keys" id="keys"></div>
+      </section>
+      <section class="travel">
+        <h2 data-i18n="whereTo">Kur keliauti?</h2>
+        <form id="searchform">
+          <input id="q" type="search" data-i18n-ph="searchPh" placeholder="Miestas, kalnas, adresas…" autocomplete="off">
+          <button type="submit" data-i18n="search">Ieškoti</button>
+        </form>
+        <div id="results"></div>
+        <div id="places"></div>
+        <div class="settings">
+          <label><span data-i18n="gfx">Grafika</span>
+            <select id="quality">
+              <option value="high" data-i18n="qHigh">Aukšta (daugiausia detalių)</option>
+              <option value="medium" data-i18n="qMed">Vidutinė</option>
+              <option value="low" data-i18n="qLow">Žema (lėtam kompiuteriui)</option>
+            </select>
+          </label>
+          <label class="check"><input id="invert" type="checkbox"> <span data-i18n="invert">Apversti aukštį (rodyklės ir lazdelė priešingai)</span></label>
+        </div>
+        <div class="music">
+          <h2 data-i18n="music">Muzika</h2>
+          <div id="ytslot"></div>
+          <div id="m-now" class="m-now"></div>
+          <div class="m-ctl">
+            <button id="m-prev" data-i18n-aria="mPrev">⏮</button>
+            <button id="m-play" class="m-main">▶</button>
+            <button id="m-next" data-i18n-aria="mNext">⏭</button>
+            <button id="m-shuffle" data-i18n-aria="mShuffle">⇄</button>
+            <input id="m-vol" type="range" min="0" max="100" data-i18n-aria="mVol">
+          </div>
+          <label class="check"><input id="m-video" type="checkbox"> <span data-i18n="mVideo">Rodyti vaizdo langelį žaidime</span></label>
+          <div id="m-status" class="m-status"></div>
+          <ol id="m-list" class="m-list"></ol>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="ytplayer"></div>
+
+  <!-- Statistika (Umami Cloud): tarp kabučių įrašyk savo „Website ID“. Tuščia – statistika išjungta. -->
+  <script>window.PASAULIS_STATISTIKA = '';</script>
+
+  <script src="game.js"></script>
+</body>
+</html>
